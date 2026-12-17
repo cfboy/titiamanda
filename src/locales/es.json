@@ -372,7 +372,8 @@
       "phone": "Teléfono",
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
-      "location": "Ubicación"
+      "location": "Ubicación",
+      "locationValue": "Área metro de Puerto Rico"
     },
     "form": {
       "name": "Nombre Completo*",
@@ -405,6 +406,9 @@
       "errorWhatsapp": "Escríbeme por WhatsApp"
     },
     "validation": {
+      "nameRequired": "Escribe tu nombre",
+      "phoneRequired": "Escribe tu número de teléfono",
+      "emailRequired": "Escribe tu correo electrónico",
       "nameMin": "El nombre debe tener al menos 2 caracteres",
       "nameMax": "El nombre es muy largo",
       "phoneMin": "El teléfono debe tener al menos 7 dígitos",

@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils'
 
 interface ActivityCardProps {
   feature: Feature
+  /** A short horizontal row for phones, where all eight stack in one column. */
+  compact?: boolean
 }
 
 // Deep variants: white body text on these fills must hold 4.5:1
@@ -18,9 +20,40 @@ const CARD_BG: Record<string, string> = {
   pink: 'bg-pink-deep',
 }
 
-export default function ActivityCard({ feature }: ActivityCardProps) {
+export default function ActivityCard({
+  feature,
+  compact = false,
+}: ActivityCardProps) {
   const { t } = useTranslation()
   const IconComponent = ICONS[feature.icon]
+
+  if (compact) {
+    return (
+      <div
+        className={cn(
+          'flex h-full gap-4 rounded-2xl p-5',
+          CARD_BG[feature.color]
+        )}
+      >
+        {IconComponent && (
+          <IconComponent
+            size={28}
+            className="mt-0.5 shrink-0 text-white opacity-90"
+            strokeWidth={1.5}
+            aria-hidden
+          />
+        )}
+        <div>
+          <h3 className="font-secondary mb-1 text-lg leading-snug font-bold text-white">
+            {t(`activities.items.${feature.id}.title`)}
+          </h3>
+          <p className="text-sm leading-relaxed text-white">
+            {t(`activities.items.${feature.id}.description`)}
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div

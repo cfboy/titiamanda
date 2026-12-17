@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import ContactForm from '@/components/ContactForm'
@@ -9,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
@@ -66,7 +68,13 @@ export default function ContactDrawerDialog({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="max-h-[92vh]">
         <div className="mx-auto flex w-full max-w-2xl flex-col overflow-y-auto px-4 pb-8">
-          <DrawerHeader className="px-0 text-left">
+          <DrawerHeader className="relative px-0 pr-12 text-left">
+            <DrawerClose
+              className="hover:bg-pink/10 focus-visible:ring-pink absolute top-2 right-0 grid size-11 place-items-center rounded-full text-black/60 transition-colors hover:text-black focus-visible:ring-2 focus-visible:outline-none"
+              aria-label={t('a11y.close')}
+            >
+              <X className="size-5" aria-hidden />
+            </DrawerClose>
             <DrawerTitle className="text-2xl font-extrabold text-black">
               {t('contact.heading')}
             </DrawerTitle>

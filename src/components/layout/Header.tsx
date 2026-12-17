@@ -325,7 +325,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackContactClick('instagram', 'header')}
-              className="text-gray-dark hover:text-pink p-2 transition-colors"
+              className="text-gray-dark hover:text-pink grid size-11 place-items-center transition-colors"
               aria-label={t('a11y.instagram')}
             >
               <Instagram size={20} />
@@ -336,7 +336,7 @@ export default function Header() {
                 presence tracking — only a transform and an opacity. */}
             <button
               type="button"
-              className="text-gray-dark hover:text-pink relative z-60 grid h-9 w-9 place-items-center transition-colors active:scale-90 motion-reduce:transform-none"
+              className="text-gray-dark hover:text-pink relative z-60 grid size-11 place-items-center transition-colors active:scale-90 motion-reduce:transform-none"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={t('a11y.toggleMenu')}
               aria-expanded={mobileOpen}

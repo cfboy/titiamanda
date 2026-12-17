@@ -16,9 +16,34 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { CONTACT_INFO, SERVICE_OPTIONS } from '@/data/config'
 import { trackContactClick, trackEvent, trackLead } from '@/lib/analytics'
-import { createContactSchema } from '@/lib/contactSchema'
+import { MESSAGE_MAX, createContactSchema } from '@/lib/contactSchema'
+import { cn } from '@/lib/utils'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
+
+type ValidatedField = 'name' | 'phone' | 'email' | 'children' | 'message'
+
+// DOM order, so focus lands on the first invalid field the visitor sees.
+const VALIDATED_FIELDS: ValidatedField[] = [
+  'name',
+  'email',
+  'phone',
+  'children',
+  'message',
+]
+
+const FIELD_CLASS =
+  'h-11 rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0 aria-invalid:border-red-deep'
+
+/** The field's error, linked to its input through `aria-describedby`. */
+function FieldError({ id, error }: { id: string; error?: string }) {
+  if (!error) return null
+  return (
+    <p id={id} className="text-red-deep mt-1 text-sm">
+      {error}
+    </p>
+  )
+}
 
 /**
  * Reusable contact form: used by the home section and the drawer. Field ids
@@ -38,10 +63,7 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
     [i18n.language]
   )
 
-  const validateField = (
-    value: string,
-    fieldName: 'name' | 'phone' | 'email' | 'children'
-  ) => {
+  const validateField = (value: string, fieldName: ValidatedField) => {
     const result = contactSchema.shape[fieldName].safeParse(value)
     if (!result.success) {
       return result.error.issues[0]?.message ?? t('contact.validation.invalid')
@@ -58,17 +80,20 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
       service: '',
       message: '',
     },
+    // TanStack skips onSubmit entirely when a field validator fails, so moving
+    // focus to the problem has to happen here.
+    onSubmitInvalid: ({ formApi }) => {
+      const firstInvalid = VALIDATED_FIELDS.find(
+        name => (formApi.getFieldMeta(name)?.errors.length ?? 0) > 0
+      )
+      if (!firstInvalid) return
+      const el = document.getElementById(fid(firstInvalid))
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el?.focus({ preventScroll: true })
+    },
     onSubmit: async ({ value }) => {
-      const result = contactSchema.safeParse(value)
-      if (!result.success) {
-        const firstInvalid = result.error.issues[0]?.path?.[0]
-        if (typeof firstInvalid === 'string') {
-          const el = document.getElementById(fid(firstInvalid))
-          el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-          el?.focus({ preventScroll: true })
-        }
-        return
-      }
+      // Field validators already ran; this is the last guard before sending.
+      if (!contactSchema.safeParse(value).success) return
 
       setFormState('submitting')
       try {
@@ -92,6 +117,26 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
     form.reset()
     setFormState('idle')
   }
+
+  const errorId = (name: string) => fid(`${name}-error`)
+
+  const fieldError = (field: {
+    state: { meta: { isTouched: boolean; errors: unknown[] } }
+  }) =>
+    field.state.meta.isTouched && field.state.meta.errors.length > 0
+      ? String(field.state.meta.errors[0])
+      : undefined
+
+  const errorProps = (field: {
+    name: string
+    state: { meta: { isTouched: boolean; errors: unknown[] } }
+  }) =>
+    fieldError(field)
+      ? {
+          'aria-invalid': true as const,
+          'aria-describedby': errorId(field.name),
+        }
+      : {}
 
   return (
     <>
@@ -127,6 +172,7 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
             name="name"
             validators={{
               onBlur: ({ value }) => validateField(value, 'name'),
+              onSubmit: ({ value }) => validateField(value, 'name'),
             }}
           >
             {field => (
@@ -144,14 +190,13 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={e => field.handleChange(e.target.value)}
-                  className="focus-visible:border-pink h-11 rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0"
+                  {...errorProps(field)}
+                  className={cn(FIELD_CLASS, 'focus-visible:border-pink')}
                 />
-                {field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0 && (
-                    <p className="text-red mt-1 text-xs">
-                      {String(field.state.meta.errors[0])}
-                    </p>
-                  )}
+                <FieldError
+                  id={errorId(field.name)}
+                  error={fieldError(field)}
+                />
               </div>
             )}
           </form.Field>
@@ -161,6 +206,7 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
             name="email"
             validators={{
               onBlur: ({ value }) => validateField(value, 'email'),
+              onSubmit: ({ value }) => validateField(value, 'email'),
             }}
           >
             {field => (
@@ -179,14 +225,13 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={e => field.handleChange(e.target.value)}
-                  className="focus-visible:border-pink h-11 rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0"
+                  {...errorProps(field)}
+                  className={cn(FIELD_CLASS, 'focus-visible:border-pink')}
                 />
-                {field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0 && (
-                    <p className="text-red mt-1 text-xs">
-                      {String(field.state.meta.errors[0])}
-                    </p>
-                  )}
+                <FieldError
+                  id={errorId(field.name)}
+                  error={fieldError(field)}
+                />
               </div>
             )}
           </form.Field>
@@ -196,6 +241,7 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
             name="phone"
             validators={{
               onBlur: ({ value }) => validateField(value, 'phone'),
+              onSubmit: ({ value }) => validateField(value, 'phone'),
             }}
           >
             {field => (
@@ -214,14 +260,13 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={e => field.handleChange(e.target.value)}
-                  className="focus-visible:border-blue h-11 rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0"
+                  {...errorProps(field)}
+                  className={cn(FIELD_CLASS, 'focus-visible:border-blue')}
                 />
-                {field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0 && (
-                    <p className="text-red mt-1 text-xs">
-                      {String(field.state.meta.errors[0])}
-                    </p>
-                  )}
+                <FieldError
+                  id={errorId(field.name)}
+                  error={fieldError(field)}
+                />
               </div>
             )}
           </form.Field>
@@ -231,6 +276,7 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
             name="children"
             validators={{
               onBlur: ({ value }) => validateField(value, 'children'),
+              onSubmit: ({ value }) => validateField(value, 'children'),
             }}
           >
             {field => (
@@ -248,14 +294,13 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={e => field.handleChange(e.target.value)}
-                  className="focus-visible:border-blue h-11 rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0"
+                  {...errorProps(field)}
+                  className={cn(FIELD_CLASS, 'focus-visible:border-blue')}
                 />
-                {field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0 && (
-                    <p className="text-red mt-1 text-xs">
-                      {String(field.state.meta.errors[0])}
-                    </p>
-                  )}
+                <FieldError
+                  id={errorId(field.name)}
+                  error={fieldError(field)}
+                />
               </div>
             )}
           </form.Field>
@@ -296,7 +341,13 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
           </form.Field>
 
           {/* Message */}
-          <form.Field name="message">
+          <form.Field
+            name="message"
+            validators={{
+              onChange: ({ value }) => validateField(value, 'message'),
+              onSubmit: ({ value }) => validateField(value, 'message'),
+            }}
+          >
             {field => (
               <div className="md:col-span-2">
                 <Label
@@ -312,8 +363,30 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={e => field.handleChange(e.target.value)}
-                  className="focus-visible:border-pink resize-none rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0"
+                  aria-invalid={fieldError(field) ? true : undefined}
+                  aria-describedby={cn(
+                    fid('message-count'),
+                    fieldError(field) && errorId(field.name)
+                  )}
+                  className="focus-visible:border-pink aria-invalid:border-red-deep resize-none rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0"
                 />
+                <div className="mt-1 flex items-start justify-between gap-4">
+                  <FieldError
+                    id={errorId(field.name)}
+                    error={fieldError(field)}
+                  />
+                  <p
+                    id={fid('message-count')}
+                    className={cn(
+                      'ml-auto shrink-0 text-xs tabular-nums',
+                      field.state.value.length > MESSAGE_MAX
+                        ? 'text-red-deep font-semibold'
+                        : 'text-gray-text'
+                    )}
+                  >
+                    {field.state.value.length}/{MESSAGE_MAX}
+                  </p>
+                </div>
               </div>
             )}
           </form.Field>
@@ -321,7 +394,9 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
           {/* Error state */}
           {formState === 'error' && (
             <div className="bg-red/10 border-red/20 rounded-xl border p-3 md:col-span-2">
-              <p className="text-red text-sm">{t('contact.form.error')}</p>
+              <p className="text-red-deep text-sm" role="alert">
+                {t('contact.form.error')}
+              </p>
               <a
                 href={CONTACT_INFO.whatsapp}
                 target="_blank"
