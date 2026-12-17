@@ -9,7 +9,9 @@ import { cn } from '@/lib/utils'
 interface ContactItem {
   icon: React.ComponentType<{ size?: number; className?: string }>
   labelKey: string
-  display: string
+  /** Literal text (an address or handle), or a locale key via `displayKey`. */
+  display?: string
+  displayKey?: string
   href: string | null
   bgColor: string
   target?: string
@@ -55,7 +57,7 @@ const CONTACT_ITEMS: ContactItem[] = [
   {
     icon: MapPin,
     labelKey: 'contact.items.location',
-    display: CONTACT_INFO.location,
+    displayKey: 'contact.items.locationValue',
     href: null,
     bgColor: 'bg-coral',
   },
@@ -99,7 +101,7 @@ export default function ContactSection() {
                     <item.icon size={16} className="text-white" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold tracking-wide text-black/50 uppercase">
+                    <p className="text-xs font-bold tracking-wide text-black/60 uppercase">
                       {t(item.labelKey)}
                     </p>
                     {item.href ? (
@@ -116,7 +118,9 @@ export default function ContactSection() {
                         {item.display}
                       </a>
                     ) : (
-                      <p className="text-sm text-black">{item.display}</p>
+                      <p className="text-sm text-black">
+                        {item.displayKey ? t(item.displayKey) : item.display}
+                      </p>
                     )}
                   </div>
                 </div>

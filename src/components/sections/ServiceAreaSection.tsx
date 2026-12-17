@@ -17,7 +17,7 @@ export default function ServiceAreaSection() {
           <h2 className="mb-4 text-3xl leading-tight font-extrabold text-balance text-black md:text-4xl">
             {t('serviceArea.heading')}
           </h2>
-          <p className="text-gray-dark mb-6 text-base leading-relaxed md:text-lg">
+          <p className="text-gray-dark mx-auto mb-6 max-w-[65ch] text-base leading-relaxed md:text-lg">
             {t('serviceArea.body')}
           </p>
           <a

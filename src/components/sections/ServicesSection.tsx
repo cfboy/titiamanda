@@ -75,11 +75,11 @@ export default function ServicesSection() {
             }}
             className="w-full"
           >
-            <CarouselContent className="ml-0">
+            <CarouselContent className="-ml-4">
               {SERVICES.map((service, index) => (
                 <CarouselItem
                   key={index}
-                  className="basis-[92%] pl-0 sm:basis-full"
+                  className="basis-[92%] pl-4 sm:basis-full"
                 >
                   {/* Service Content — 2-column layout */}
                   <div className="grid grid-cols-1 items-center gap-10 lg:min-h-105 lg:grid-cols-2 lg:gap-16">

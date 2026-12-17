@@ -69,10 +69,11 @@
   --color-coral: #fd6a54;
   /* Accessible "deep" variants of the brand hues — for text and small-text
      surfaces only (WCAG 4.5:1 on cream/white); bright originals stay on shapes */
-  --color-pink-deep: #c73e3e;
+  --color-pink-deep: #bb3535;
   --color-blue-deep: #0966c2;
-  --color-green-deep: #2a8151;
+  --color-green-deep: #267a4c;
   --color-orange-deep: #c2410c;
+  --color-red-deep: #c81e1e;
   --color-gray-text: #6b6b6b;
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
