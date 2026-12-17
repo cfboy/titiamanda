@@ -263,6 +263,49 @@
   }
 }
 
+/* Contact dialog (desktop). Radix keeps the node mounted until the closing
+ * animation ends, so the `closed` state can animate out. `scale` composes with
+ * Tailwind's `translate` property, which does the centering. */
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dialog-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes dialog-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @layer utilities {
+    .dialog-overlay[data-state='open'] {
+      animation: dialog-fade-in 0.2s ease-out;
+    }
+    .dialog-overlay[data-state='closed'] {
+      animation: dialog-fade-out 0.15s ease-in;
+    }
+    .dialog-content[data-state='open'] {
+      animation: dialog-pop-in 0.2s ease-out;
+    }
+    .dialog-content[data-state='closed'] {
+      animation: dialog-pop-out 0.15s ease-in;
+    }
+  }
+}
+
 /* Menu open/close animations.
  *
  * Unlike the reveals above these are defined unconditionally, because the
