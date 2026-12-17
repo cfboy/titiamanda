@@ -386,6 +386,7 @@
       "childrenPlaceholder": "Nombres y edades (ej. Emma 5, Lucas 3)",
       "serviceType": "Tipo de Servicio",
       "servicePlaceholder": "Selecciona un tipo de servicio",
+      "addSchedule": "Agregar fecha y horario (opcional)",
       "date": "Fecha",
       "area": "Municipio u hotel",
       "areaPlaceholder": "Ej. Condado, Dorado o tu hotel",

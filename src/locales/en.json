@@ -386,6 +386,7 @@
       "childrenPlaceholder": "Names and Ages (e.g. Emma 5, Lucas 3)",
       "serviceType": "Service Type",
       "servicePlaceholder": "Select a service type",
+      "addSchedule": "Add date and time (optional)",
       "date": "Date",
       "area": "Town or hotel",
       "areaPlaceholder": "e.g. Condado, Dorado or your hotel",
