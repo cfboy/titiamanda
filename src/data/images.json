@@ -34,5 +34,11 @@
     "srcSet": "/assets/images/titiamanda-profile-450.webp 450w, /assets/images/titiamanda-profile-700.webp 700w",
     "width": 700,
     "height": 1052
+  },
+  "titiamanda-avatar": {
+    "src": "/assets/images/titiamanda-avatar-192.webp",
+    "srcSet": "/assets/images/titiamanda-avatar-112.webp 112w, /assets/images/titiamanda-avatar-192.webp 192w",
+    "width": 192,
+    "height": 253
   }
 }

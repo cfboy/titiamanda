@@ -61,6 +61,12 @@ const TARGETS = [
     // Portrait: 224px mobile, 288px md, 320px lg.
     widths: [450, 700],
   },
+  {
+    source: 'titiamanda.png',
+    base: 'titiamanda-avatar',
+    // Round avatar: 56px in the hero badge, 96px beside the contact form.
+    widths: [112, 192],
+  },
 ]
 
 const QUALITY = 80

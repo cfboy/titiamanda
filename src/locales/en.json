@@ -260,7 +260,9 @@
     "title": "Babysitter in San Juan and\nmetro Puerto Rico",
     "subtitle": "Personalized care in homes and hotels, bringing <comfort>comfort</comfort>, <safety>safety</safety>, and <joy>joyful learning</joy> to every child.",
     "cta": "Check availability",
-    "imageAlt": "Happy children with Titi Amanda"
+    "imageAlt": "Happy children with Titi Amanda",
+    "badgeName": "Titi Amanda",
+    "badgeDetail": "8+ years of experience"
   },
   "services": {
     "label": "Our Services",
@@ -356,10 +358,15 @@
     "heading": "Experienced babysitter\nproviding quality childcare.",
     "stats": {
       "years": "Years of\nExperience",
-      "families": "Happy\nFamilies :)"
+      "families": "Happy\nFamilies"
     },
     "bio1": "Hi! I'm Amanda, with 8+ years of experience caring for children in homes and hotels across Puerto Rico.",
-    "bio2": "Bachelor's in Speech Therapy, Master's in Special Education & Autism, and Master's in Psychological Counseling.",
+    "credentialsLabel": "Education",
+    "credentials": [
+      "Bachelor's in Speech Therapy",
+      "Master's in Special Education & Autism",
+      "Master's in Psychological Counseling"
+    ],
     "bio3": "I specialize in toddlers & preschoolers with fun, creative approaches, always with love, patience & structure!",
     "photoAlt": "Titi Amanda — Professional Babysitter"
   },

@@ -1,5 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next'
 
+import { AmandaAvatar } from '@/components/Credentials'
 import { useContactDrawer } from '@/hooks/useContactDrawer'
 import { trackEvent } from '@/lib/analytics'
 import { IMAGES } from '@/lib/images'
@@ -86,7 +87,26 @@ export default function HeroSection() {
             className="enter-fade-scale flex items-center justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
             style={{ animationDelay: HERO_DELAY.image }}
           >
-            <HeroImage className="h-auto w-72 object-contain drop-shadow-2xl lg:w-125" />
+            <div className="relative">
+              <HeroImage className="h-auto w-72 object-contain drop-shadow-2xl lg:w-125" />
+              {/* Who the visitor would be trusting, before they scroll */}
+              <div className="absolute -bottom-3 left-0 flex items-center gap-3 rounded-full bg-white py-1.5 pr-5 pl-1.5 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.25)] lg:bottom-6 lg:-left-6">
+                <AmandaAvatar
+                  size="size-12 lg:size-14"
+                  sizes="56px"
+                  eager
+                  className="ring-2"
+                />
+                <div className="text-left leading-tight">
+                  <p className="font-secondary text-lg font-bold text-black lg:text-xl">
+                    {t('hero.badgeName')}
+                  </p>
+                  <p className="text-gray-dark text-xs lg:text-sm">
+                    {t('hero.badgeDetail')}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div
