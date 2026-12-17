@@ -2,6 +2,7 @@ import { Mail, Phone, MessageCircle, Instagram, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import ContactForm from '@/components/ContactForm'
+import { AmandaAvatar, Credentials } from '@/components/Credentials'
 import { CONTACT_INFO } from '@/data/config'
 import { trackContactClick, type ContactMethod } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
@@ -83,6 +84,23 @@ export default function ContactSection() {
               <p className="text-sm leading-relaxed text-black/70">
                 {t('contact.intro')}
               </p>
+            </div>
+
+            {/* Who answers: the person and her training, right beside the
+                form where the decision to write gets made */}
+            <div className="rounded-3xl bg-white p-5 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.15)]">
+              <div className="mb-4 flex items-center gap-4">
+                <AmandaAvatar size="size-20" sizes="80px" />
+                <div>
+                  <p className="font-secondary text-2xl leading-none font-bold text-black">
+                    {t('hero.badgeName')}
+                  </p>
+                  <p className="text-gray-dark mt-1 text-sm">
+                    {t('hero.badgeDetail')}
+                  </p>
+                </div>
+              </div>
+              <Credentials compact />
             </div>
 
             {/* Contact items */}

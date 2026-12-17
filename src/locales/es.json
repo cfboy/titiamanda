@@ -260,7 +260,9 @@
     "title": "Niñera en San Juan y el\nárea metro de Puerto Rico",
     "subtitle": "Cuido personalizado en hogares y hoteles, brindando <comfort>comodidad</comfort>, <safety>seguridad</safety> y <joy>aprendizaje divertido</joy> a cada niño.",
     "cta": "Solicita disponibilidad",
-    "imageAlt": "Niños felices con Titi Amanda"
+    "imageAlt": "Niños felices con Titi Amanda",
+    "badgeName": "Titi Amanda",
+    "badgeDetail": "8+ años de experiencia"
   },
   "services": {
     "label": "Nuestros Servicios",
@@ -356,10 +358,15 @@
     "heading": "Niñera con experiencia\nofreciendo cuido de calidad.",
     "stats": {
       "years": "Años de\nExperiencia",
-      "families": "Familias\nFelices :)"
+      "families": "Familias\nFelices"
     },
     "bio1": "¡Hola! Soy Amanda, con más de 8 años de experiencia cuidando niños en hogares y hoteles por todo Puerto Rico.",
-    "bio2": "Bachillerato en Terapia del Habla, Maestría en Educación Especial y Autismo, y Maestría en Consejería Psicológica.",
+    "credentialsLabel": "Preparación académica",
+    "credentials": [
+      "Bachillerato en Terapia del Habla",
+      "Maestría en Educación Especial y Autismo",
+      "Maestría en Consejería Psicológica"
+    ],
     "bio3": "Me especializo en infantes y preescolares con enfoques divertidos y creativos, ¡siempre con amor, paciencia y estructura!",
     "photoAlt": "Titi Amanda — Niñera Profesional"
   },

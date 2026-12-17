@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
+import { Credentials } from '@/components/Credentials'
 import { IMAGES } from '@/lib/images'
 
 export default function AboutSection() {
@@ -64,9 +65,7 @@ export default function AboutSection() {
               <p className="text-gray-dark text-base leading-relaxed md:text-lg">
                 {t('about.bio1')}
               </p>
-              <p className="text-gray-dark text-base leading-relaxed md:text-lg">
-                {t('about.bio2')}
-              </p>
+              <Credentials />
               <p className="text-gray-dark text-base leading-relaxed md:text-lg">
                 {t('about.bio3')}
               </p>
