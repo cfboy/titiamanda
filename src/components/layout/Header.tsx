@@ -162,10 +162,12 @@ function LanguageSwitcher({ className }: { className?: string }) {
             lang === 'es' ? 'a11y.switchToSpanish' : 'a11y.switchToEnglish'
           )}
           className={cn(
-            'focus-visible:outline-pink rounded-full px-2.5 py-1 text-xs font-bold tracking-wider uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid',
+            // 32px pill; the ::after stretches the tap target to 44px tall
+            // without making the header's pill group any bigger.
+            "focus-visible:outline-pink relative rounded-full px-3 py-1.5 text-sm leading-5 font-bold tracking-wider uppercase transition-colors duration-200 after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid",
             lang === current
               ? 'text-gray-dark bg-white shadow-sm'
-              : 'text-gray-dark/70 hover:text-pink-deep'
+              : 'text-gray-dark hover:text-pink-deep'
           )}
         >
           {lang}
