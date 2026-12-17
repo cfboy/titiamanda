@@ -21,7 +21,14 @@ import { cn } from '@/lib/utils'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
-type ValidatedField = 'name' | 'phone' | 'email' | 'children' | 'message'
+type ValidatedField =
+  | 'name'
+  | 'phone'
+  | 'email'
+  | 'children'
+  | 'date'
+  | 'area'
+  | 'message'
 
 // DOM order, so focus lands on the first invalid field the visitor sees.
 const VALIDATED_FIELDS: ValidatedField[] = [
@@ -29,11 +36,17 @@ const VALIDATED_FIELDS: ValidatedField[] = [
   'email',
   'phone',
   'children',
+  'date',
+  'area',
   'message',
 ]
 
 const FIELD_CLASS =
   'h-11 rounded-xl border border-gray-200 bg-gray-50 focus-visible:ring-0 aria-invalid:border-red-deep'
+
+// Native date/time inputs collapse or center their value on iOS Safari
+// without these.
+const DATE_TIME_CLASS = 'block min-w-0 appearance-none text-left'
 
 /** The field's error, linked to its input through `aria-describedby`. */
 function FieldError({ id, error }: { id: string; error?: string }) {
@@ -78,6 +91,13 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
       email: '',
       children: '',
       service: '',
+      // `date` is ISO (yyyy-mm-dd) and the times are 24h HH:MM, as the native
+      // inputs report them in every language — the Make.com scenario reads
+      // them as-is.
+      date: '',
+      startTime: '',
+      endTime: '',
+      area: '',
       message: '',
     },
     // TanStack skips onSubmit entirely when a field validator fails, so moving
@@ -339,6 +359,108 @@ export default function ContactForm({ idSuffix = '' }: { idSuffix?: string }) {
               </div>
             )}
           </form.Field>
+
+          {/* When and where: optional, but they let Amanda answer
+              "am I free?" without a round of questions */}
+          <form.Field
+            name="date"
+            validators={{
+              onBlur: ({ value }) => validateField(value, 'date'),
+              onSubmit: ({ value }) => validateField(value, 'date'),
+            }}
+          >
+            {field => (
+              <div className="md:col-span-1">
+                <Label
+                  htmlFor={fid('date')}
+                  className="text-gray-dark mb-1.5 block text-sm font-semibold"
+                >
+                  {t('contact.form.date')}
+                </Label>
+                <Input
+                  id={fid('date')}
+                  type="date"
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={e => field.handleChange(e.target.value)}
+                  {...errorProps(field)}
+                  className={cn(
+                    FIELD_CLASS,
+                    DATE_TIME_CLASS,
+                    'focus-visible:border-orange'
+                  )}
+                />
+                <FieldError
+                  id={errorId(field.name)}
+                  error={fieldError(field)}
+                />
+              </div>
+            )}
+          </form.Field>
+
+          <form.Field
+            name="area"
+            validators={{
+              onBlur: ({ value }) => validateField(value, 'area'),
+              onSubmit: ({ value }) => validateField(value, 'area'),
+            }}
+          >
+            {field => (
+              <div className="md:col-span-1">
+                <Label
+                  htmlFor={fid('area')}
+                  className="text-gray-dark mb-1.5 block text-sm font-semibold"
+                >
+                  {t('contact.form.area')}
+                </Label>
+                <Input
+                  id={fid('area')}
+                  placeholder={t('contact.form.areaPlaceholder')}
+                  autoComplete="address-level2"
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={e => field.handleChange(e.target.value)}
+                  {...errorProps(field)}
+                  className={cn(FIELD_CLASS, 'focus-visible:border-orange')}
+                />
+                <FieldError
+                  id={errorId(field.name)}
+                  error={fieldError(field)}
+                />
+              </div>
+            )}
+          </form.Field>
+
+          {/* Times sit side by side even on phones: two short native pickers.
+              No end-after-start rule, since overnight care ends the next day. */}
+          <div className="grid grid-cols-2 gap-4 md:col-span-2 md:gap-5">
+            {(['startTime', 'endTime'] as const).map(name => (
+              <form.Field key={name} name={name}>
+                {field => (
+                  <div>
+                    <Label
+                      htmlFor={fid(name)}
+                      className="text-gray-dark mb-1.5 block text-sm font-semibold"
+                    >
+                      {t(`contact.form.${name}`)}
+                    </Label>
+                    <Input
+                      id={fid(name)}
+                      type="time"
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={e => field.handleChange(e.target.value)}
+                      className={cn(
+                        FIELD_CLASS,
+                        DATE_TIME_CLASS,
+                        'focus-visible:border-orange'
+                      )}
+                    />
+                  </div>
+                )}
+              </form.Field>
+            ))}
+          </div>
 
           {/* Message */}
           <form.Field

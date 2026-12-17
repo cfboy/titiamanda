@@ -386,6 +386,11 @@
       "childrenPlaceholder": "Names and Ages (e.g. Emma 5, Lucas 3)",
       "serviceType": "Service Type",
       "servicePlaceholder": "Select a service type",
+      "date": "Date",
+      "area": "Town or hotel",
+      "areaPlaceholder": "e.g. Condado, Dorado or your hotel",
+      "startTime": "From",
+      "endTime": "To",
       "message": "Additional Information",
       "messagePlaceholder": "Tell me about your children's interests, any special needs, preferred activities, or scheduling preferences.",
       "serviceOptions": {
@@ -406,6 +411,8 @@
       "errorWhatsapp": "Message me on WhatsApp"
     },
     "validation": {
+      "datePast": "Choose today or a later date",
+      "areaMax": "Location is too long",
       "nameRequired": "Please enter your name",
       "phoneRequired": "Please enter your phone number",
       "emailRequired": "Please enter your email address",
