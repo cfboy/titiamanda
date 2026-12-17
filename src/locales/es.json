@@ -386,6 +386,12 @@
       "childrenPlaceholder": "Nombres y edades (ej. Emma 5, Lucas 3)",
       "serviceType": "Tipo de Servicio",
       "servicePlaceholder": "Selecciona un tipo de servicio",
+      "addSchedule": "Agregar fecha y horario (opcional)",
+      "date": "Fecha",
+      "area": "Municipio u hotel",
+      "areaPlaceholder": "Ej. Condado, Dorado o tu hotel",
+      "startTime": "Desde",
+      "endTime": "Hasta",
       "message": "Información Adicional",
       "messagePlaceholder": "Cuéntame sobre los intereses de tus hijos, necesidades especiales, actividades preferidas o preferencias de horario.",
       "serviceOptions": {
@@ -406,6 +412,8 @@
       "errorWhatsapp": "Escríbeme por WhatsApp"
     },
     "validation": {
+      "datePast": "Elige una fecha de hoy en adelante",
+      "areaMax": "El lugar es muy largo",
       "nameRequired": "Escribe tu nombre",
       "phoneRequired": "Escribe tu número de teléfono",
       "emailRequired": "Escribe tu correo electrónico",
